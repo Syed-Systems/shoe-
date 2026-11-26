@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Surface Colors */
+  --color-canvas: #ffffff;
+  --color-surface: #f7f6f7;
+  --color-surface-muted: #f8f8f9;
+  --color-surface-subtle: #f0efef;
+  --color-surface-elevated: #fafafb;
+  --color-surface-hero: #e2e2e6;
+  --color-obsidian: #0b0b0d;
+  --color-obsidian-deep: #08080a;
+  --color-charcoal: #1a1a1e;
+  --color-charcoal-hover: #232328;
+
+  /* Ink / Text Colors */
+  --color-ink: #0d0d0f;
+  --color-ink-strong: #18181b;
+  --color-ink-secondary: #3f3f46;
+  --color-ink-muted: #52525b;
+  --color-ink-subtle: #71717a;
+  --color-ink-faint: #a1a1aa;
+  --color-ink-inverse: #ffffff;
+
+  /* Brand & Semantic Accents */
+  --color-accent: #c8a97e;
+  --color-accent-light: #f3dfbe;
+  --color-accent-mid: #cca872;
+  --color-accent-dark: #8f6d3f;
+  --color-sale: #d93025;
+  --color-sale-hover: #b91c1c;
+  --color-sale-tint: #fef2f2;
+  --color-sale-light: #fca5a5;
+  --color-rating: #f5b942;
+  --color-scrollbar-thumb: #d4d4d8;
+
+  /* Borders */
+  --color-line-subtle: rgba(13, 13, 15, 0.06);
+  --color-line-default: rgba(13, 13, 15, 0.11);
+  --color-line-strong: rgba(13, 13, 15, 0.24);
+  --color-line-inverse: rgba(255, 255, 255, 0.1);
+
+  /* Concentric Radius Scale */
+  --radius-chip: 6px;
+  --radius-inner: 8px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 16px;
+  --radius-hero: 20px;
+
+  /* Layout Dimensions */
+  --spacing-container: 1280px;
+  --spacing-header: 68px;
+
+  /* Motion Timing Functions (Emil Kowalski & Apple Fluid Interfaces) */
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Elevation Shadows */
+  --shadow-hairline:
+    0 0 0 1px rgba(13, 13, 15, 0.055),
+    0 1px 2px rgba(13, 13, 15, 0.03),
+    0 4px 14px -2px rgba(13, 13, 15, 0.03);
+  --shadow-elevated:
+    0 0 0 1px rgba(13, 13, 15, 0.07),
+    0 4px 12px -2px rgba(13, 13, 15, 0.06),
+    0 18px 36px -10px rgba(13, 13, 15, 0.09);
+  --shadow-modal:
+    0 0 0 1px rgba(13, 13, 15, 0.07),
+    0 24px 64px -16px rgba(13, 13, 15, 0.28),
+    0 8px 20px -6px rgba(13, 13, 15, 0.1);
+  --shadow-dark-glass:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 14px 34px -8px rgba(0, 0, 0, 0.42);
+  --shadow-nav-scrolled:
+    0 1px 0 rgba(13, 13, 15, 0.03),
+    0 8px 24px -8px rgba(13, 13, 15, 0.07);
+  --shadow-badge: 0 1px 3px rgba(13, 13, 15, 0.14);
+  --shadow-control: 0 1px 2px rgba(13, 13, 15, 0.04);
+  --shadow-control-ink:
+    0 1px 2px rgba(13, 13, 15, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-pill-active: 0 2px 8px rgba(13, 13, 15, 0.18);
+  --shadow-banner: 0 14px 38px -14px rgba(13, 13, 15, 0.35);
+  --shadow-hero-card: 0 28px 70px rgba(13, 13, 15, 0.28);
+  --shadow-dot: 0 1px 4px rgba(13, 13, 15, 0.3);
+  --shadow-wishlist-active: 0 1px 4px rgba(13, 13, 15, 0.08);
+}
+
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 340ms;
+  --duration-sheet: 420ms;
+  --tracking-display: -0.03em;
+  --tracking-eyebrow: 0.06em;
+  --tracking-micro: 0.14em;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Tokenized Surface Utilities */
+.surface-hairline {
+  box-shadow: var(--shadow-hairline);
+}
+
+.surface-modal {
+  box-shadow: var(--shadow-modal);
+}
+
+.surface-dark-glass {
+  box-shadow: var(--shadow-dark-glass);
+}
+
+/* Tactile Press Physics (Compositor-Friendly, Zero transition-all) */
+.tactile-press {
+  transition-property: transform, background-color, color, border-color, box-shadow, opacity;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out-quint);
+}
+
+.tactile-press:active {
+  transform: scale(0.97);
+}
+
+/* Hover Guard for Fine-Pointer Devices Only */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift-card {
+    transition-property: transform, box-shadow, background-color;
+    transition-duration: var(--duration-base);
+    transition-timing-function: var(--ease-out-quint);
+  }
+  .hover-lift-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+  }
+  .hover-zoom-shoe {
+    transition: transform var(--duration-slow) var(--ease-out-quint);
+  }
+  .group:hover .hover-zoom-shoe {
+    transform: scale(1.055);
+  }
+}
+
+/* Tokenized Champagne Metallic Gradient */
+.text-champagne-metallic {
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-light) 0%,
+    var(--color-accent-mid) 52%,
+    var(--color-accent-dark) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
